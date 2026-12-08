@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="index.css">
-	<script src="./index.js" defer></script>
-	<title>Profilo casuale · RandomUser</title>
+    <script src="./index.js" defer></script>
+    <title>Profilo casuale · RandomUser</title>
 </head>
 
 <body>
     <header class="barra">
         <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
-            <a class="marchio" id="apri-pacchetto" href="#" title="Apri un pacchetto di profili">Profilo casuale</a>
+            <a class="marchio" id="apri-pacchetto" href="#" title="Apri profili casuali">Profilo casuale</a>
             <nav class="d-flex gap-4" aria-label="Link utili">
-                <a class="voce" href="https://randomuser.me/documentation" target="_blank" rel="noopener">Documentazione API</a>
+                <a class="voce" href="https://randomuser.me/documentation" target="_blank" rel="noopener">Documentazione
+                    API</a>
                 <a class="voce" href="https://x.com/randomapi" target="_blank" rel="noopener">@random api</a>
             </nav>
         </div>
@@ -26,7 +28,8 @@
         <section class="row g-4 align-items-start">
             <div class="col-lg-4">
                 <h1 class="titolo">Un volto, un'identità inventata.</h1>
-                <p class="sottotitolo">Genera un profilo di prova con l'API di randomuser.me. Scegli i filtri e premi il pulsante.</p>
+                <p class="sottotitolo">Genera un profilo di prova con l'API di randomuser.me. Scegli i filtri e premi il
+                    pulsante.</p>
 
                 <form id="filtri" class="pannello">
                     <div class="mb-3">
@@ -45,14 +48,23 @@
                     <fieldset class="mb-3">
                         <legend class="form-label">Caratteri della password</legend>
                         <div class="d-flex flex-wrap gap-3">
-                            <div class="form-check"><input class="form-check-input pw" type="checkbox" id="pwUpper" value="upper" checked><label class="form-check-label" for="pwUpper">Maiuscole</label></div>
-                            <div class="form-check"><input class="form-check-input pw" type="checkbox" id="pwLower" value="lower" checked><label class="form-check-label" for="pwLower">Minuscole</label></div>
-                            <div class="form-check"><input class="form-check-input pw" type="checkbox" id="pwNumber" value="number" checked><label class="form-check-label" for="pwNumber">Numeri</label></div>
-                            <div class="form-check"><input class="form-check-input pw" type="checkbox" id="pwSpecial" value="special"><label class="form-check-label" for="pwSpecial">Speciali</label></div>
+                            <div class="form-check"><input class="form-check-input pw" type="checkbox" id="pwUpper"
+                                    value="upper" checked><label class="form-check-label"
+                                    for="pwUpper">Maiuscole</label></div>
+                            <div class="form-check"><input class="form-check-input pw" type="checkbox" id="pwLower"
+                                    value="lower" checked><label class="form-check-label"
+                                    for="pwLower">Minuscole</label></div>
+                            <div class="form-check"><input class="form-check-input pw" type="checkbox" id="pwNumber"
+                                    value="number" checked><label class="form-check-label" for="pwNumber">Numeri</label>
+                            </div>
+                            <div class="form-check"><input class="form-check-input pw" type="checkbox" id="pwSpecial"
+                                    value="special"><label class="form-check-label" for="pwSpecial">Speciali</label>
+                            </div>
                         </div>
                     </fieldset>
                     <div class="mb-4">
-                        <label for="pwLen" class="form-label">Lunghezza password: <output id="pwLenOut">12</output></label>
+                        <label for="pwLen" class="form-label">Lunghezza password: <output
+                                id="pwLenOut">12</output></label>
                         <input type="range" class="form-range" id="pwLen" min="4" max="32" value="12">
                     </div>
                     <button type="submit" class="btn-genera w-100">Genera nuovo profilo</button>
@@ -66,21 +78,20 @@
         </section>
     </main>
 
-    <div id="tavolo" class="tavolo" data-fase="pacco" role="dialog" aria-modal="true" aria-label="Apertura pacchetto" hidden>
+    <div id="tavolo" class="tavolo" data-fase="pacco" role="dialog" aria-modal="true" aria-label="Apertura pacchetto"
+        hidden>
         <button type="button" class="tavolo-chiudi" id="chiudi" aria-label="Chiudi">&times;</button>
         <p class="tavolo-guida" id="guida" aria-live="polite"></p>
 
         <button type="button" class="pacco" id="pacco" aria-label="Apri il pacchetto">
-            <span class="pacco-corpo"><span class="pacco-logo">Random User</span><br><span class="pacco-sub"> profili casuali</span></span>
+            <span class="pacco-corpo"><span class="pacco-logo">Random User</span><br><span class="pacco-sub"> profili
+                    casuali</span></span>
             <span class="pacco-cima"></span>
         </button>
 
         <div class="mazzo" id="mazzo" tabindex="0" role="button" aria-label="Scopri la carta"></div>
         <div class="riepilogo" id="riepilogo"></div>
-
-        <!-- <div class="azioni">
-            <button type="button" class="btn-secondario" id="chiudi2">Chiudi</button>
-        </div> -->
     </div>
 </body>
+
 </html>

@@ -304,13 +304,6 @@ a:hover {
     pointer-events: none;
 }
 
-/* 
-.t-fuoco  { --c1: #ffe0c2; --c2: #f08a3c; }
-.t-acqua  { --c1: #cfe6ff; --c2: #4a90e2; }
-.t-erba   { --c1: #d6f5d2; --c2: #4fb85a; }
-.t-lampo  { --c1: #fff6b8; --c2: #e8c515; }
-.t-psico  { --c1: #f1d6fa; --c2: #a455c2; }
-.t-lotta  { --c1: #f2d9cc; --c2: #b8573b; } */
 
 .carta-int {
     position: absolute;
@@ -355,14 +348,6 @@ a:hover {
     gap: .4em;
 }
 
-.c-fase {
-    font-size: .6em;
-    font-style: italic;
-    font-weight: 700;
-    background: #ffffffb0;
-    padding: .1em .45em;
-    border-radius: .3em;
-}
 
 .c-testa h3 {
     flex: 1;
@@ -456,26 +441,6 @@ a:hover {
     font-size: .58em;
     border-top: .15em solid #0003;
     padding-top: .3em;
-}
-
-.olo {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    mix-blend-mode: color-dodge;
-    background: linear-gradient(115deg, transparent 15%, #ff5ec7aa 35%, #5efff0aa 50%, #fff75eaa 65%, transparent 85%);
-    background-size: 250% 250%;
-    background-position: var(--mx, 50%) var(--my, 50%);
-    transition: opacity .6s;
-}
-
-.olografica.girata .olo {
-    opacity: .55;
-}
-
-.rar-4.girata .carta-int {
-    animation: speciale 1.4s ease-out;
 }
 
 @keyframes speciale {

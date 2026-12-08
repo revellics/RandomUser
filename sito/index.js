@@ -1,13 +1,11 @@
 "use strict"
 
 const API_URL = "https://randomuser.me/api/"
-// Nazionalità disponibili nella versione 1.4 (vedi documentazione)
 const NAZIONALITA = ["AU", "BR", "CA", "CH", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IN", "IR", "MX", "NL", "NO", "NZ", "RS", "TR", "UA", "US"]
 
 const form = document.querySelector("#filtri")
 const scheda = document.querySelector("#scheda")
 const messaggio = document.querySelector("#messaggio")
-// const linkCsv = document.querySelector("#scarica")
 const selectNat = document.querySelector("#nat")
 const pwLen = document.querySelector("#pwLen")
 const pwLenOut = document.querySelector("#pwLenOut")
@@ -16,7 +14,6 @@ const bottone = form.querySelector("button[type=submit]")
 NAZIONALITA.forEach(n => selectNat.add(new Option(n, n)))
 pwLen.addEventListener("input", () => { pwLenOut.textContent = pwLen.value })
 
-// Evita che i dati ricevuti vengano interpretati come HTML
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))
 const data = d => new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })
 
@@ -25,7 +22,6 @@ function costruisciParametri() {
     if (form.gender.value) params.gender = form.gender.value
     const nats = [...selectNat.selectedOptions].map(o => o.value.toLowerCase())
     if (nats.length) params.nat = nats.join(",")
-    // password=CHARSETS,LUNGHEZZA
     const charsets = [...document.querySelectorAll(".pw:checked")].map(c => c.value)
     if (charsets.length) params.password = `${charsets.join(",")},${pwLen.value}`
     return params
@@ -43,12 +39,10 @@ async function generaProfilo() {
     try {
         const params = costruisciParametri()
         const risposta = await axios.get(API_URL, { params })
-        // In caso di problemi l'API restituisce { error: "..." }
         if (risposta.data.error) throw new Error(risposta.data.error)
         const utente = risposta.data.results[0]
         disegnaScheda(utente)
         const csv = new URLSearchParams({ ...params, seed: risposta.data.info.seed, format: "csv" })
-        // linkCsv.href = `${API_URL}?${csv}&dl`
     } catch (error) {
         console.error("Error fetching random user data:", error)
         scheda.innerHTML = ""
@@ -88,21 +82,20 @@ form.addEventListener("submit", e => {
 
 generaProfilo()
 
-/* ---------- MAZZO INFINITO ---------- */
 const tavolo = document.querySelector("#tavolo")
 const mazzoEl = document.querySelector("#mazzo")
 const guida = document.querySelector("#guida")
 const marchio = document.querySelector("#apri-pacchetto")
-const VISIBILI = 3  // carte impilate sul tavolo
-const LOTTO = 5     // profili scaricati a ogni richiesta
-const SCORTA = 4    // sotto questa soglia si scaricano altre carte in anticipo
+const VISIBILI = 3
+const LOTTO = 5
+const SCORTA = 4
 
-let coda = []       // profili scaricati, non ancora sul tavolo
-let mazzo = []      // carte sul tavolo: la prima è quella in cima
+let coda = []
+let mazzo = []
 let scoperte = 0
 let inCaricamento = false
 let inErrore = false
-let sessione = 0    // serve a ignorare le risposte arrivate dopo la chiusura
+let sessione = 0
 
 
 function creaCarta(u) {
@@ -128,7 +121,6 @@ function creaCarta(u) {
     return el
 }
 
-// Scarica un nuovo lotto solo quando le carte pronte stanno finendo
 async function rifornisci() {
     if (inCaricamento || inErrore || coda.length + mazzo.length >= SCORTA) return
     inCaricamento = true
@@ -154,8 +146,7 @@ function testoGuida() {
     const c = mazzo[0]
     guida.classList.toggle("errore", inErrore && !c)
     if (!c) guida.textContent = inErrore ? "Non riesco a pescare altre carte. Tocca per riprovare." : "Pesco una carta..."
-    else if (!c.classList.contains("girata")) guida.textContent = `Carta n. ${scoperte + 1} · tocca per scoprirla`
-    else guida.textContent = c.classList.contains("rar-4") ? "Carta rarissima! Tocca per continuare" : "Tocca per passare alla prossima"
+    else if (!c.classList.contains("girata")) guida.textContent = `tocca per scoprirla`
 }
 
 // Porta sul tavolo le carte pronte e, se serve, ne scarica di nuove
