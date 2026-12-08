@@ -83,8 +83,13 @@ a:hover {
     border-color: var(--viola);
 }
 
-.form-range::-webkit-slider-thumb { background: var(--viola); }
-.form-range::-moz-range-thumb { background: var(--viola); }
+.form-range::-webkit-slider-thumb {
+    background: var(--viola);
+}
+
+.form-range::-moz-range-thumb {
+    background: var(--viola);
+}
 
 .form-select:focus,
 .form-control:focus {
@@ -101,9 +106,18 @@ a:hover {
     font-weight: 600;
 }
 
-.btn-genera:hover { background: var(--viola-scuro); }
-.btn-genera:focus-visible { outline: 3px solid var(--menta); outline-offset: 2px; }
-.btn-genera:disabled { opacity: .6; }
+.btn-genera:hover {
+    background: var(--viola-scuro);
+}
+
+.btn-genera:focus-visible {
+    outline: 3px solid var(--menta);
+    outline-offset: 2px;
+}
+
+.btn-genera:disabled {
+    opacity: .6;
+}
 
 /* SCHEDA PROFILO */
 .scheda {
@@ -177,11 +191,21 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .scheda-testa { animation: entra .35s ease-out; }
-    @keyframes entra { from { opacity: 0; } to { opacity: 1; } }
+    .scheda-testa {
+        animation: entra .35s ease-out;
+    }
+
+    @keyframes entra {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
 }
 
-/* PACCHETTO E CARTE */
 .tavolo {
     position: fixed;
     inset: 0;
@@ -197,7 +221,9 @@ a:hover {
     background: radial-gradient(circle at 50% 30%, #3b2a9e, var(--inchiostro) 70%);
 }
 
-.tavolo[hidden] { display: none; }
+.tavolo[hidden] {
+    display: none;
+}
 
 .tavolo-chiudi {
     position: absolute;
@@ -210,11 +236,22 @@ a:hover {
     line-height: 1;
 }
 
-.tavolo-guida { margin: 0; text-align: center; min-height: 3em; max-width: 36ch; }
-.tavolo-guida.errore { color: #ffb4b4; }
+.tavolo-guida {
+    margin: 0;
+    text-align: center;
+    min-height: 3em;
+    max-width: 36ch;
+}
+
+.tavolo-guida.errore {
+    color: #ffb4b4;
+}
 
 .tavolo button:focus-visible,
-.mazzo:focus-visible { outline: 3px solid var(--menta); outline-offset: 4px; }
+.mazzo:focus-visible {
+    outline: 3px solid var(--menta);
+    outline-offset: 4px;
+}
 
 /* mazzo infinito */
 .mazzo {
@@ -230,8 +267,15 @@ a:hover {
     border-radius: 1rem;
 }
 
-.mazzo .carta { animation: compare .45s ease-out; }
-@keyframes compare { from { opacity: 0; } }
+.mazzo .carta {
+    animation: compare .45s ease-out;
+}
+
+@keyframes compare {
+    from {
+        opacity: 0;
+    }
+}
 
 /* carta */
 .carta {
@@ -249,15 +293,24 @@ a:hover {
     transform: translateY(calc(var(--p, 0) * .6em)) scale(calc(1 - var(--p, 0) * .03)) rotateX(var(--rx)) rotateY(var(--ry));
 }
 
-.mazzo .carta { position: absolute; inset: 0; }
-.carta.via { transform: translate(130%, -10%) rotate(20deg); opacity: 0; pointer-events: none; }
+.mazzo .carta {
+    position: absolute;
+    inset: 0;
+}
 
+.carta.via {
+    transform: translate(130%, -10%) rotate(20deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 
 .t-fuoco  { --c1: #ffe0c2; --c2: #f08a3c; }
 .t-acqua  { --c1: #cfe6ff; --c2: #4a90e2; }
 .t-erba   { --c1: #d6f5d2; --c2: #4fb85a; }
 .t-lampo  { --c1: #fff6b8; --c2: #e8c515; }
 .t-psico  { --c1: #f1d6fa; --c2: #a455c2; }
-.t-lotta  { --c1: #f2d9cc; --c2: #b8573b; }
+.t-lotta  { --c1: #f2d9cc; --c2: #b8573b; } */
 
 .carta-int {
     position: absolute;
@@ -268,7 +321,9 @@ a:hover {
     box-shadow: 0 .6em 1.6em rgba(0, 0, 0, .4);
 }
 
-.carta.girata .carta-int { transform: rotateY(180deg); }
+.carta.girata .carta-int {
+    transform: rotateY(180deg);
+}
 
 .carta-retro,
 .carta-fronte {
@@ -282,9 +337,7 @@ a:hover {
 }
 
 .carta-retro {
-    background:
-        radial-gradient(circle, var(--menta) 0 17%, var(--inchiostro) 18% 21%, transparent 22%),
-        repeating-conic-gradient(var(--viola) 0 15deg, var(--viola-scuro) 15deg 30deg);
+    background-color: rgb(122, 6, 6);
 }
 
 .carta-fronte {
@@ -296,24 +349,114 @@ a:hover {
     background: linear-gradient(160deg, var(--c1), var(--c2));
 }
 
-.c-testa { display: flex; align-items: baseline; gap: .4em; }
-.c-fase { font-size: .6em; font-style: italic; font-weight: 700; background: #ffffffb0; padding: .1em .45em; border-radius: .3em; }
-.c-testa h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.05em; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.c-ps { font-size: .7em; }
-.c-ps b { font-size: 1.4em; color: #c4262e; }
+.c-testa {
+    display: flex;
+    align-items: baseline;
+    gap: .4em;
+}
 
-.c-img { flex: 0 0 40%; border: .2em solid #e9c64e; border-radius: .3em; background: #fff; overflow: hidden; }
-.c-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-fase {
+    font-size: .6em;
+    font-style: italic;
+    font-weight: 700;
+    background: #ffffffb0;
+    padding: .1em .45em;
+    border-radius: .3em;
+}
 
-.c-desc { margin: 0; font-size: .6em; font-style: italic; text-align: center; background: #ffffffb0; padding: .25em; border-radius: .3em; }
+.c-testa h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 1.05em;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
-.c-mosse { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .4em; }
-.c-mosse li { display: flex; align-items: center; gap: .5em; font-size: .72em; }
-.c-mosse i { flex: none; width: .9em; height: .9em; border-radius: 50%; background: var(--c2); border: .12em solid #fff; }
-.c-mosse b { flex: none; }
-.c-mosse span { margin-left: auto; min-width: 0; font-size: .85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-ps {
+    font-size: .7em;
+}
 
-.c-piede { display: flex; justify-content: space-between; gap: .4em; font-size: .58em; border-top: .15em solid #0003; padding-top: .3em; }
+.c-ps b {
+    font-size: 1.4em;
+    color: #c4262e;
+}
+
+.c-img {
+    flex: 0 0 40%;
+    border: .2em solid #e9c64e;
+    border-radius: .3em;
+    background: #fff;
+    overflow: hidden;
+}
+
+.c-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.c-desc {
+    margin: 0;
+    font-size: .6em;
+    font-style: italic;
+    text-align: center;
+    background: #ffffffb0;
+    padding: .25em;
+    border-radius: .3em;
+}
+
+.c-mosse {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .4em;
+}
+
+.c-mosse li {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    font-size: .72em;
+}
+
+.c-mosse i {
+    flex: none;
+    width: .9em;
+    height: .9em;
+    border-radius: 50%;
+    background: var(--c2);
+    border: .12em solid #fff;
+}
+
+.c-mosse b {
+    flex: none;
+}
+
+.c-mosse span {
+    margin-left: auto;
+    min-width: 0;
+    font-size: .85em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.c-piede {
+    display: flex;
+    justify-content: space-between;
+    gap: .4em;
+    font-size: .58em;
+    border-top: .15em solid #0003;
+    padding-top: .3em;
+}
 
 .olo {
     position: absolute;
@@ -327,16 +470,37 @@ a:hover {
     transition: opacity .6s;
 }
 
-.olografica.girata .olo { opacity: .55; }
-.rar-4.girata .carta-int { animation: speciale 1.4s ease-out; }
+.olografica.girata .olo {
+    opacity: .55;
+}
+
+.rar-4.girata .carta-int {
+    animation: speciale 1.4s ease-out;
+}
 
 @keyframes speciale {
-    0% { box-shadow: 0 0 0 rgba(255, 215, 90, 0); }
-    40% { box-shadow: 0 0 3em 1em rgba(255, 215, 90, .9); }
-    100% { box-shadow: 0 .6em 1.6em rgba(0, 0, 0, .4); }
+    0% {
+        box-shadow: 0 0 0 rgba(255, 215, 90, 0);
+    }
+
+    40% {
+        box-shadow: 0 0 3em 1em rgba(255, 215, 90, .9);
+    }
+
+    100% {
+        box-shadow: 0 .6em 1.6em rgba(0, 0, 0, .4);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mazzo .carta, .rar-4.girata .carta-int { animation: none; }
-    .carta-int, .carta { transition-duration: .01s; }
+
+    .mazzo .carta,
+    .rar-4.girata .carta-int {
+        animation: none;
+    }
+
+    .carta-int,
+    .carta {
+        transition-duration: .01s;
+    }
 }

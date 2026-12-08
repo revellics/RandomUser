@@ -7,7 +7,7 @@ const NAZIONALITA = ["AU", "BR", "CA", "CH", "DE", "DK", "ES", "FI", "FR", "GB",
 const form = document.querySelector("#filtri")
 const scheda = document.querySelector("#scheda")
 const messaggio = document.querySelector("#messaggio")
-const linkCsv = document.querySelector("#scarica")
+// const linkCsv = document.querySelector("#scarica")
 const selectNat = document.querySelector("#nat")
 const pwLen = document.querySelector("#pwLen")
 const pwLenOut = document.querySelector("#pwLenOut")
@@ -48,7 +48,7 @@ async function generaProfilo() {
         const utente = risposta.data.results[0]
         disegnaScheda(utente)
         const csv = new URLSearchParams({ ...params, seed: risposta.data.info.seed, format: "csv" })
-        linkCsv.href = `${API_URL}?${csv}&dl`
+        // linkCsv.href = `${API_URL}?${csv}&dl`
     } catch (error) {
         console.error("Error fetching random user data:", error)
         scheda.innerHTML = ""
@@ -93,8 +93,6 @@ const tavolo = document.querySelector("#tavolo")
 const mazzoEl = document.querySelector("#mazzo")
 const guida = document.querySelector("#guida")
 const marchio = document.querySelector("#apri-pacchetto")
-
-const TIPI = ["fuoco", "acqua", "erba", "lampo", "psico", "lotta"]
 const VISIBILI = 3  // carte impilate sul tavolo
 const LOTTO = 5     // profili scaricati a ogni richiesta
 const SCORTA = 4    // sotto questa soglia si scaricano altre carte in anticipo
@@ -106,22 +104,10 @@ let inCaricamento = false
 let inErrore = false
 let sessione = 0    // serve a ignorare le risposte arrivate dopo la chiusura
 
-function hash(s) {
-    let h = 0
-    for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0
-    return h
-}
-
-// Rarità da 0 a 4, calcolata sull'uuid del profilo
-function rarita(u) {
-    const r = hash(u.login.uuid) % 100
-    return r < 45 ? 0 : r < 75 ? 1 : r < 90 ? 2 : r < 97 ? 3 : 4
-}
 
 function creaCarta(u) {
-    const r = rarita(u)
     const el = document.createElement("div")
-    el.className = `carta t-${TIPI[hash(u.nat) % TIPI.length]} rar-${r}${r >= 2 ? " olografica" : ""}`
+    el.className = "carta"
     el.innerHTML = `
         <div class="carta-int">
             <div class="carta-retro"></div>
