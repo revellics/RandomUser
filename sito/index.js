@@ -86,17 +86,19 @@ const tavolo = document.querySelector("#tavolo")
 const mazzoEl = document.querySelector("#mazzo")
 const guida = document.querySelector("#guida")
 const marchio = document.querySelector("#apri-pacchetto")
+const numCarte = document.querySelector("#numCarte")
+const numCarteOut = document.querySelector("#numCarteOut")
+const bottoneCarte = document.querySelector("#genera-carte")
 const VISIBILI = 3
-const LOTTO = 5
-const SCORTA = 4
 
 let coda = []
 let mazzo = []
-let scoperte = 0
+let generato = false
 let inCaricamento = false
 let inErrore = false
 let sessione = 0
 
+numCarte.addEventListener("input", () => { numCarteOut.textContent = numCarte.value })
 
 function creaCarta(u) {
     const el = document.createElement("div")
@@ -121,35 +123,17 @@ function creaCarta(u) {
     return el
 }
 
-async function rifornisci() {
-    if (inCaricamento || inErrore || coda.length + mazzo.length >= SCORTA) return
-    inCaricamento = true
-    const mia = sessione
-    try {
-        const params = costruisciParametri()
-        delete params.password
-        params.results = LOTTO
-        const r = await axios.get(API_URL, { params })
-        if (r.data.error) throw new Error(r.data.error)
-        if (mia !== sessione) return
-        coda.push(...r.data.results)
-    } catch (error) {
-        console.error("Error fetching random user data:", error)
-        if (mia === sessione) inErrore = true
-    } finally {
-        if (mia === sessione) inCaricamento = false
-    }
-    if (mia === sessione) aggiorna()
-}
-
 function testoGuida() {
     const c = mazzo[0]
-    guida.classList.toggle("errore", inErrore && !c)
-    if (!c) guida.textContent = inErrore ? "Non riesco a pescare altre carte. Tocca per riprovare." : "Pesco una carta..."
-    else if (!c.classList.contains("girata")) guida.textContent = `tocca per scoprirla`
+    guida.classList.toggle("errore", inErrore)
+    if (inCaricamento) guida.textContent = "Pesco le carte..."
+    else if (inErrore) guida.textContent = "Non riesco a pescare le carte. Premi Genera carte per riprovare."
+    else if (c) guida.textContent = c.classList.contains("girata") ? "tocca per passare alla prossima" : "tocca per scoprirla"
+    else if (generato) guida.textContent = "Utenti finiti, impostare un altro numero"
+    else guida.textContent = "Imposta quante carte vuoi e premi Genera carte"
 }
 
-// Porta sul tavolo le carte pronte e, se serve, ne scarica di nuove
+// Porta sul tavolo le carte pronte
 function aggiorna() {
     while (mazzo.length < VISIBILI && coda.length) {
         const c = creaCarta(coda.shift())
@@ -161,27 +145,51 @@ function aggiorna() {
         c.style.zIndex = VISIBILI - i
     })
     testoGuida()
-    rifornisci()
+}
+
+async function generaCarte() {
+    sessione++
+    const mia = sessione
+    coda = []
+    mazzo = []
+    mazzoEl.innerHTML = ""
+    generato = true
+    inErrore = false
+    inCaricamento = true
+    bottoneCarte.disabled = true
+    testoGuida()
+    try {
+        const params = costruisciParametri()
+        delete params.password
+        params.results = numCarte.value
+        const r = await axios.get(API_URL, { params })
+        if (r.data.error) throw new Error(r.data.error)
+        if (mia !== sessione) return
+        coda = r.data.results
+    } catch (error) {
+        console.error("Error fetching random user data:", error)
+        if (mia === sessione) inErrore = true
+    } finally {
+        if (mia === sessione) {
+            inCaricamento = false
+            bottoneCarte.disabled = false
+        }
+    }
+    if (mia === sessione) aggiorna()
 }
 
 function avanza() {
     const c = mazzo[0]
-    if (!c) {
-        inErrore = false
-        aggiorna()
-        return
-    }
+    if (!c) return
     if (!c.classList.contains("girata")) {
         c.classList.add("girata")
         testoGuida()
         return
     }
     mazzo.shift()
-    scoperte++
     c.style.zIndex = VISIBILI + 1
     c.classList.add("via")
     setTimeout(() => c.remove(), 600)
-    inErrore = false
     aggiorna()
 }
 
@@ -189,14 +197,15 @@ function apriTavolo() {
     sessione++
     coda = []
     mazzo = []
-    scoperte = 0
+    generato = false
     inCaricamento = false
     inErrore = false
+    bottoneCarte.disabled = false
     mazzoEl.innerHTML = ""
     tavolo.hidden = false
     document.body.style.overflow = "hidden"
-    aggiorna()
-    mazzoEl.focus()
+    testoGuida()
+    numCarte.focus()
 }
 
 function chiudiTavolo() {
@@ -210,6 +219,7 @@ marchio.addEventListener("click", e => {
     e.preventDefault()
     apriTavolo()
 })
+bottoneCarte.addEventListener("click", generaCarte)
 mazzoEl.addEventListener("click", avanza)
 mazzoEl.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); avanza() }

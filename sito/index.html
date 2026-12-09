@@ -91,6 +91,12 @@
 
         <div class="mazzo" id="mazzo" tabindex="0" role="button" aria-label="Scopri la carta"></div>
         <div class="riepilogo" id="riepilogo"></div>
+
+        <div class="tavolo-comandi" id="comandi">
+            <label for="numCarte" class="form-label">Numero di carte: <output id="numCarteOut">5</output></label>
+            <input type="range" class="form-range" id="numCarte" min="1" max="30" value="5">
+            <button type="button" class="btn-genera w-100" id="genera-carte">Genera carte</button>
+        </div>
     </div>
 </body>
 
